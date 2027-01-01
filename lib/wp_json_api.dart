@@ -1,4 +1,4 @@
-// Copyright (c) 2026, WooSignal
+// Copyright (c) 2027, Mettic Ltd
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms are permitted
@@ -27,7 +27,7 @@ import '/models/wp_user.dart';
 import '/networking/network_manager.dart';
 
 /// The version of the wp_json_api
-String _wpJsonAPIVersion = "5.0.3";
+String _wpJsonAPIVersion = "5.0.4";
 
 /// The base class to initialize and use WPJsonAPI.
 ///
