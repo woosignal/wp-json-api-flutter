@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wp_json_api/exceptions/invalid_credentials_exception.dart';
 import 'package:wp_json_api/exceptions/invalid_user_token_exception.dart';
 import 'package:wp_json_api/exceptions/login_blocked_exception.dart';
@@ -16,9 +16,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'WooSignal Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: MyHomePage(title: 'WooSignal Demo Home Page'),
     );
   }
@@ -61,9 +59,13 @@ class _MyHomePageState extends State<MyHomePage> {
     // LOGIN
     WPUserLoginResponse wpUserLoginResponse;
     try {
-      wpUserLoginResponse = await WPJsonAPI.instance.api((request) =>
-          request.wpLogin(
-              login: login, password: password, deviceName: "Example app"));
+      wpUserLoginResponse = await WPJsonAPI.instance.api(
+        (request) => request.wpLogin(
+          login: login,
+          password: password,
+          deviceName: "Example app",
+        ),
+      );
     } on InvalidCredentialsException {
       _setStatus("The login details are incorrect");
       return;
@@ -91,8 +93,9 @@ class _MyHomePageState extends State<MyHomePage> {
 
     // GET USER INFO
     try {
-      WPUserInfoResponse wpUserInfoResponse =
-          await WPJsonAPI.instance.api((request) => request.wpGetUserInfo());
+      WPUserInfoResponse wpUserInfoResponse = await WPJsonAPI.instance.api(
+        (request) => request.wpGetUserInfo(),
+      );
 
       _setStatus("Hello ${wpUserInfoResponse.data?.firstName ?? ""}");
     } on InvalidUserTokenException {
@@ -111,9 +114,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
+      appBar: AppBar(title: Text(widget.title)),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -129,14 +130,8 @@ class _MyHomePageState extends State<MyHomePage> {
               obscureText: true,
               decoration: InputDecoration(labelText: "Password"),
             ),
-            MaterialButton(
-              child: Text("Login"),
-              onPressed: _login,
-            ),
-            MaterialButton(
-              child: Text("Logout"),
-              onPressed: _logout,
-            ),
+            MaterialButton(child: Text("Login"), onPressed: _login),
+            MaterialButton(child: Text("Logout"), onPressed: _logout),
             Text(_status),
           ],
         ),
