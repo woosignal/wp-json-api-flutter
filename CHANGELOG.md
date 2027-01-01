@@ -1,3 +1,7 @@
+## [5.0.3] - 2027-01-01
+
+* Updated the license year to 2027
+
 ## [5.0.2] - 2026-10-12
 
 * Update links to the WP JSON API plugin page and documentation on woosignal.com
